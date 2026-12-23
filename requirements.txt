@@ -1,0 +1,2 @@
+openpyxl>=3.1,<4
+pscript==0.8.0

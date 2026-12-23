@@ -1,0 +1,15 @@
+/community-data.json
+/community-data.json.tmp
+/token-usage.jsonl
+/private/
+
+/.python-tools/
+__pycache__/
+.venv/
+.env*
+*.sqlite*
+*.xlsx
+*.key
+*.crt
+*.pem
+*.pyc
