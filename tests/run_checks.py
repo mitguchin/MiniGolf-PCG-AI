@@ -1,11 +1,13 @@
 """Compile and exercise the same browser modules used by the game."""
 
 import json
-import pprint
 import subprocess
 import sys
 from pathlib import Path
-from browser_compiler import browser, HERE
+
+TESTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TESTS.parent / "src"))
+from browser_compiler import browser
 from compile_engine import compile_engine
 from picnic import DATA as tour
 from game_params import DATA as settings
@@ -35,36 +37,21 @@ def program(module):
         parts.append(segment(browser("render3d"), "let renderScale ", "function resize3D("))
     if module == "test_random":
         parts.append("const ui=" + json.dumps(ui) + ";")
-    if module == "bake":
-        parts.extend([browser("honey"), browser("balance")])
-    case = browser(module)
+    case = browser(module, TESTS / "browser")
     if module == "test_community":
         case = case.replace("load_analytics();", browser("analysis"))
     parts.append(case)
     return "\n".join(parts)
 
 
-def execute(module, args=()):
+def execute(module):
     result = subprocess.run(
-        ["node", "-", *args], input=program(module).encode(), stdout=subprocess.PIPE, check=True
+        ["node", "-"], input=program(module).encode(), stdout=subprocess.PIPE, check=True
     )
     return result.stdout.decode("utf8")
 
 
-def run(module):
-    if module == "bake":
-        output = execute(module, sys.argv[1:]).splitlines()
-        data = json.loads(output[-1])
-        if len(data["holes"]) != 18:
-            raise ValueError("Expected 18 holes")
-        (HERE / "picnic.py").write_text(
-            "DATA = " + pprint.pformat(data, width=108, sort_dicts=False) + "\n", "utf8"
-        )
-        print("Saved picnic.py")
-    else:
-        print(execute(module), end="")
-
-
 if __name__ == "__main__":
-    for case in CASES:
-        run(case)
+    # Pass names to run a subset, for example: python tests/run_checks.py test_random
+    for case in sys.argv[1:] or CASES:
+        print(execute(case), end="")

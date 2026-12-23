@@ -6,9 +6,11 @@ import sys
 import subprocess
 import unittest
 from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from src import physics as game
 
-SRC = Path(__file__).resolve().parent/'src'
+TESTS = Path(__file__).resolve().parent
 
 
 class PhysicsTest(unittest.TestCase):
@@ -128,7 +130,7 @@ class PhysicsTest(unittest.TestCase):
     def test_browser_agrees(self):
         from src.picnic import DATA
         expected=json.loads(subprocess.check_output(
-            [sys.executable,'-B',str(SRC/'shot_samples.py')],cwd=SRC))
+            [sys.executable,'-B',str(TESTS/'run_checks.py'),'shot_samples']))
         holes=DATA['holes']
         opts=game.state(dict(game.shotOptions(game.State()),opening=True))
         for data in holes:

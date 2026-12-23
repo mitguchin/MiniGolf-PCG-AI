@@ -1,4 +1,4 @@
-"""Python source for the test_magnet browser module. Compile with build.py."""
+"""Python source for the test_magnet browser module. Run with tests/run_checks.py."""
 
 
 def browser_module():
@@ -37,9 +37,3 @@ def browser_module():
         kw__assert.equal(shot(18, 0, True).b.vx, 0)
         kw__assert.equal(shot(38).b.vx, 0)
     console.log("PASS: direct cup entry, lateral shots, legacy funnels and magnet limits")
-
-
-if __name__ == "__main__":
-    from run_checks import run
-
-    run("test_magnet")

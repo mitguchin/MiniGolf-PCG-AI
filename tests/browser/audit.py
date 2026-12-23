@@ -1,4 +1,4 @@
-"""Python source for the audit browser module. Compile with build.py."""
+"""Python source for the audit browser module. Run with tests/run_checks.py."""
 
 
 def browser_module():
@@ -60,9 +60,3 @@ def browser_module():
     if (not mixed or not bear) or not worm:
         raise Error("No mixed tests")
     console.log({"checked": checked, "transfer": transfer, "mixed": mixed, "bear": bear, "worm": worm})
-
-
-if __name__ == "__main__":
-    from run_checks import run
-
-    run("audit")

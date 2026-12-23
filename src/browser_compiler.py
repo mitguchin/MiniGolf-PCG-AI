@@ -41,8 +41,8 @@ class BrowserCompiler:
     def __init__(self):
         self.callbacks = {}
 
-    def compile(self, module):
-        path = HERE / (module + ".py")
+    def compile(self, module, folder=HERE):
+        path = folder / (module + ".py")
         tree = ast.parse(path.read_text("utf8"), filename=str(path))
         fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "browser_module")
         self.callbacks = {
@@ -232,5 +232,5 @@ def is_call(node, fn):
     return isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == fn
 
 
-def browser(module):
-    return BrowserCompiler().compile(module)
+def browser(module, folder=HERE):
+    return BrowserCompiler().compile(module, folder)

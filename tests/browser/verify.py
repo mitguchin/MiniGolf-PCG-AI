@@ -1,4 +1,4 @@
-"""Python source for the verify browser module. Compile with build.py."""
+"""Python source for the verify browser module. Run with tests/run_checks.py."""
 
 
 def browser_module():
@@ -87,9 +87,3 @@ def browser_module():
         console.log(i + 1, "par", h.par, "simulated shots", solved)
         if solved < 2:
             process.exitCode = 1
-
-
-if __name__ == "__main__":
-    from run_checks import run
-
-    run("verify")

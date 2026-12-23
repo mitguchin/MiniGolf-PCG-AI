@@ -27,7 +27,7 @@ def make_page():
 
     credits = "FronkonGames, Steam Games Dataset (CC BY 4.0), minigolf aggregates from supplied dataset. https://huggingface.co/datasets/FronkonGames/steam-games-dataset https://creativecommons.org/licenses/by/4.0/"
     for vendor in ("Three", "Fredoka", "PScript"):
-        credits += "\n" + (ROOT / (vendor + "-LICENSE.txt")).read_text("utf8")
+        credits += "\n" + (ROOT / "licenses" / (vendor + "-LICENSE.txt")).read_text("utf8")
     html = page.replace("</head>", "<!--\n" + credits + "\n-->\n</head>")
     sources = {
         "STYLE": style,

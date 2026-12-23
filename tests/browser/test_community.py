@@ -52,9 +52,3 @@ def browser_module():
         kw__assert.equal(h.w, plan.width)
         kw__assert.equal(h.sig[0], plan.gimmick)
     console.log("PASS: personal stats, reports, 18 route settings")
-
-
-if __name__ == "__main__":
-    from run_checks import run
-
-    run("test_community")

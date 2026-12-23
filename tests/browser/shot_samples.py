@@ -13,8 +13,3 @@ def browser_module():
                     results.push([i, result, b.x, b.y, b.vx, b.vy])
                     break
     console.log(JSON.stringify(results))
-
-
-if __name__ == '__main__':
-    from run_checks import run
-    run('shot_samples')

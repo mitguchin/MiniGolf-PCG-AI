@@ -1,4 +1,4 @@
-"""Python source for the test_den browser module. Compile with build.py."""
+"""Python source for the test_den browser module. Run with tests/run_checks.py."""
 
 
 def browser_module():
@@ -36,9 +36,3 @@ def browser_module():
                 break
         if not ok:
             raise Error("miss " + x)
-
-
-if __name__ == "__main__":
-    from run_checks import run
-
-    run("test_den")

@@ -1,9 +1,9 @@
-// Run with node test_render.cjs after building index.html.
+// Run with node tests/test_render.cjs after building index.html.
 // Three.js still traverses/culls the scene and runs its real shadow passes.
 // Stub only browser APIs and GPU submission. This is not a frame-rate test.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
-const THREE = require('./assets/three.min.js')
+const THREE = require('../assets/three.min.js')
 const stub = new Proxy(function () { return stub }, {
     get: (_, key) => ({
         hidden: false, clientWidth: 1280, clientHeight: 840, style: {}, length: 0,
@@ -44,7 +44,7 @@ THREE.WebGLRenderer = class extends THREE.WebGLRenderer {
     }
 }
 
-const html = fs.readFileSync(__dirname + '/index.html', 'utf8')
+const html = fs.readFileSync(__dirname + '/../index.html', 'utf8')
 const source = html.split('<script>').at(-1).split('setupMobile();')[0]
 eval(source + '\n(' + check.toString() + ')()')
 

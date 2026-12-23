@@ -1,4 +1,4 @@
-"""Python source for the test_random browser module. Compile with build.py."""
+"""Python source for the test_random browser module. Run with tests/run_checks.py."""
 
 
 def browser_module():
@@ -92,9 +92,3 @@ def browser_module():
         ) or h.ai.stage != Math.floor(i / 6):
             raise Error("Invalid layout " + i)
     console.log("Random tour PASS", pars)
-
-
-if __name__ == "__main__":
-    from run_checks import run
-
-    run("test_random")
